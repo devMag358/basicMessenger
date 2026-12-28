@@ -1,0 +1,24 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Multiplayer Messages</title>
+</head>
+<body>
+
+<h1>Multiplayer Messages</h1>
+
+<input id="messageInput" type="text" placeholder="Type a message">
+
+<button onclick="sendMessage()">Send</button>
+
+<h2>Messages:</h2>
+
+<div id="messageBox"></div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="client.js"></script>
+
+</body>
+</html>
