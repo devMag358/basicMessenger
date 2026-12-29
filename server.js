@@ -1,4 +1,3 @@
-
 let express = require("express")
 let app = express()
 let http = require("http")
@@ -9,13 +8,23 @@ let io = new Server(server)
 app.use(express.static("public"))
 
 io.on("connection", function(socket) {
-    console.log("A player connected!")
+    console.log("Player connected: " + socket.id)
 
-    //listen for a message from a player
+    //store this player's name
+    let playerName = socket.id
+
+    //listen for a message
     socket.on("sendMessage", function(message) {
 
-        //send message to everyone
-        io.emit("messageUpdate", message)
+        //send message and player ID to everyone
+        io.emit("messageUpdate", socket.id, playerName, message)
+    })
+
+    //change player name
+    socket.on("changeName", function(newName) {
+        if (newName.trim() !== "") {
+            playerName = newName
+        }
     })
 })
 
